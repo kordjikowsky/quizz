@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur ou Créateur ?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f0f0f;
+    color: #f0f0f0;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+ 
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+ 
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+ 
+  header .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 16px;
+  }
+ 
+  header h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+ 
+  header h1 span {
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+ 
+  header p {
+    color: #888;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+ 
+  /* Progress */
+  .progress-bar-wrap {
+    background: #1e1e1e;
+    border-radius: 99px;
+    height: 4px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    text-align: right;
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+ 
+  /* Question card */
+  .question-card {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+ 
+  .question-card.answered {
+    border-color: #2a2a3e;
+  }
+ 
+  .question-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 12px;
+  }
+ 
+  .question-text {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 28px;
+    color: #eee;
+  }
+ 
+  /* Slider zone */
+  .slider-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+ 
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+ 
+  .label-left, .label-right {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #666;
+    flex: 1;
+    transition: color 0.2s;
+  }
+ 
+  .label-left { text-align: left; }
+  .label-right { text-align: right; }
+ 
+  .radio-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+  }
+ 
+  .radio-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex: 1;
+  }
+ 
+  .radio-option input[type="radio"] { display: none; }
+ 
+  .radio-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+  }
+ 
+  .radio-option:hover .radio-dot {
+    border-color: #555;
+    color: #aaa;
+  }
+ 
+  .radio-option input:checked ~ .radio-dot {
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+    border-color: transparent;
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 16px rgba(167,139,250,0.4);
+  }
+ 
+  /* CTA */
+  .cta-wrap {
+    text-align: center;
+    margin-top: 48px;
+  }
+ 
+  .btn-submit {
+    display: inline-block;
+    padding: 16px 48px;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.5px;
+  }
+ 
+  .btn-submit:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+ 
+  .btn-submit:not(:disabled):hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+ 
+  .missing-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #e87070;
+    min-height: 20px;
+  }
+ 
+  /* Result */
+  #result {
+    display: none;
+    text-align: center;
+    padding: 20px 0 40px;
+  }
+ 
+  .result-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 16px;
+  }
+ 
+  .score-display {
+    font-size: clamp(72px, 15vw, 110px);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+ 
+  .score-sub {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 40px;
+  }
+ 
+  /* Gauge */
+  .gauge-wrap {
+    margin: 0 auto 40px;
+    max-width: 500px;
+  }
+ 
+  .gauge-track {
+    height: 12px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    position: relative;
+    margin-bottom: 12px;
+  }
+ 
+  .gauge-needle {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    transition: left 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+ 
+  .gauge-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+    font-weight: 600;
+  }
+ 
+  /* Profile card */
+  .profile-card {
+    background: #161616;
+    border: 1px solid #2a2a3e;
+    border-radius: 20px;
+    padding: 36px;
+    margin: 0 auto 32px;
+    max-width: 560px;
+    text-align: left;
+  }
+ 
+  .profile-emoji {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+ 
+  .profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+ 
+  .profile-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #aaa;
+    margin-bottom: 24px;
+  }
+ 
+  .profile-advice {
+    background: #1e1e1e;
+    border-left: 3px solid #a78bfa;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+ 
+  .profile-advice strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+ 
+  .btn-retry {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 32px;
+    border: 1px solid #333;
+    color: #888;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 99px;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+  }
+ 
+  .btn-retry:hover {
+    border-color: #555;
+    color: #eee;
+  }
+ 
+  /* Fade-in animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .question-card {
+    animation: fadeUp 0.3s ease both;
+  }
+ 
+  #result {
+    animation: fadeUp 0.5s ease both;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">Test de profil</div>
+    <h1>Es-tu <span>Entrepreneur</span><br>ou <span>Créateur</span> ?</h1>
+    <p>15 questions pour savoir comment tu te positionnes vraiment face à la création de contenu.</p>
+  </header>
+ 
+  <div id="quiz">
+    <div class="progress-label"><span id="progress-text">0 / 15</span></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+ 
+    <div id="questions"></div>
+ 
+    <div class="cta-wrap">
+      <button class="btn-submit" id="btn-submit" onclick="submitQuiz()">Voir mon résultat</button>
+      <div class="missing-note" id="missing-note"></div>
+    </div>
+  </div>
+ 
+  <div id="result">
+    <div class="result-label">Ton score</div>
+    <div class="score-display" id="score-number">—</div>
+    <div class="score-sub">sur 100</div>
+ 
+    <div class="gauge-wrap">
+      <div class="gauge-track">
+        <div class="gauge-needle" id="gauge-needle" style="left: 50%"></div>
+      </div>
+      <div class="gauge-ends">
+        <span>Entrepreneur pur</span>
+        <span>Créateur pur</span>
+      </div>
+    </div>
+ 
+    <div class="profile-card" id="profile-card"></div>
+ 
+    <button class="btn-retry" onclick="resetQuiz()">Recommencer</button>
+  </div>
+</div>
+ 
+<script>
+const questions = [
+  {
+    text: "Quand tu publies un contenu, ce qui compte le plus c'est…",
+    left: "Que ça génère des leads ou des ventes",
+    right: "Que ça me ressemble vraiment"
+  },
+  {
+    text: "Si tu pouvais externaliser toute ta création de contenu dès demain…",
+    left: "Je le ferais sans hésiter",
+    right: "Je n'envisagerais pas ça — c'est trop personnel"
+  },
+  {
+    text: "Quand tu penses au temps passé sur le contenu…",
+    left: "Je cherche à le réduire au maximum",
+    right: "Je m'y perds souvent, et au fond c'est OK"
+  },
+  {
+    text: "Ton contenu, c'est…",
+    left: "Un outil marketing parmi d'autres",
+    right: "Le cœur de mon business et de mon identité"
+  },
+  {
+    text: "Comment tu te sens quand tu batchs tout ton contenu en une seule session ?",
+    left: "Efficace et soulagé",
+    right: "Vide — le contenu manque d'âme"
+  },
+  {
+    text: "Une IA peut créer du contenu avec ta voix et tes idées. Tu…",
+    left: "Valides et tu publies — parfait",
+    right: "Refuses — la création c'est le process, pas juste le résultat"
+  },
+  {
+    text: "Quand un contenu performe très bien…",
+    left: "Je le duplique ou repurpose rapidement",
+    right: "J'explore pourquoi ça a touché et je creuse"
+  },
+  {
+    text: "Tu vois un concurrent qui cartonne avec du contenu fait en 20 min. Tu ressens…",
+    left: "De l'admiration — je veux faire pareil",
+    right: "De la frustration — ce n'est pas vraiment authentique"
+  },
+  {
+    text: "Quand tu as une idée de contenu…",
+    left: "Je l'évalue selon son potentiel business",
+    right: "J'ai envie de l'explorer même si je ne sais pas où ça mène"
+  },
+  {
+    text: "Tu te sens coupable quand…",
+    left: "Tu passes trop de temps sur un seul contenu",
+    right: "Tu publies quelque chose qui ne te ressemble pas vraiment"
+  },
+  {
+    text: "Ton process de création idéal, c'est…",
+    left: "Court, structuré, répétable",
+    right: "Immersif, unique à chaque fois"
+  },
+  {
+    text: "Si ton business marchait très bien sans que tu crées du contenu…",
+    left: "Je stopperais sans regret",
+    right: "Je continuerais quand même — j'aime trop ça"
+  },
+  {
+    text: "Quand tu entends « contenu evergreen, réplicable, scalable »…",
+    left: "C'est exactement ce que je veux",
+    right: "J'ai l'impression de trahir mon audience"
+  },
+  {
+    text: "Ta relation avec les métriques (vues, likes, partages)…",
+    left: "Elles guident toutes mes décisions",
+    right: "Elles sont secondaires — l'important c'est l'expression"
+  },
+  {
+    text: "En créant du contenu, tu te sens surtout…",
+    left: "Comme un marketer qui optimise",
+    right: "Comme un artiste qui s'exprime"
+  }
+];
+ 
+const profiles = [
+  {
+    min: 0, max: 25,
+    emoji: "⚙️",
+    name: "Entrepreneur pur",
+    desc: "Le contenu est un outil, point. Tu l'utilises parce que ça marche, pas parce que tu l'aimes. Tu batches, tu délègues, tu scales — et tu as raison. Ton énergie est dans le business, pas dans l'expression. C'est une vraie force : tu ne te laisses pas distraire par le perfectionnisme créatif.",
+    advice: "Ton prochain move : automatise et externalise encore plus. Investis dans des systèmes de contenu qui tournent sans toi. Ne te culpabilise pas de ne pas être dans le \"personal branding profond\" — ce n'est pas ton jeu, et c'est OK."
+  },
+  {
+    min: 26, max: 45,
+    emoji: "🛠️",
+    name: "Entrepreneur avec une âme créative",
+    desc: "Tu veux l'efficacité, mais quelque chose en toi résiste quand le contenu est trop générique ou automatisé. Tu t'en veux parfois de passer du temps à peaufiner alors que tu sais que tu devrais passer à autre chose. Tu n'es pas un créateur pur, mais tu n'es pas non plus indifférent à ce que tu produis.",
+    advice: "Ton prochain move : définis une ligne directrice créative claire (ton ton, tes thèmes), puis délègue l'exécution. Tu auras l'impression que c'est toi sans avoir à tout faire toi-même. Arrête de te forcer à être totalement détaché — un peu d'âme dans ton contenu est ton avantage."
+  },
+  {
+    min: 46, max: 65,
+    emoji: "⚖️",
+    name: "Le profil hybride sous tension",
+    desc: "Tu vis une vraie tension intérieure : tu aimes créer, mais tu sais que tu dois performer. Tu t'es probablement comparé des dizaines de fois à des entrepreneurs qui font ça \"efficacement\" et tu as essayé de t'y mettre — sans vraiment y arriver. Ni tout à fait l'un, ni tout à fait l'autre.",
+    advice: "Ton prochain move : choisis un camp dominant. Essayer d'être les deux à 100% est la recette de l'épuisement. Si ton identité est liée à ton contenu, assume-le et construis dessus. Si ce n'est qu'un canal, construis un système et lâche prise sur la perfection."
+  },
+  {
+    min: 66, max: 82,
+    emoji: "✍️",
+    name: "Créateur avec un instinct business",
+    desc: "Tu crées d'abord, tu optimises ensuite. Tu as appris à te poser des questions de performance, mais c'est l'expression qui te motive. Tu peux être frustré de ne pas aller aussi vite que des \"entrepreneurs du contenu\" — mais tu publies quelque chose que les autres ne peuvent pas copier : toi.",
+    advice: "Ton prochain move : arrête de culpabiliser de passer du temps sur ton contenu — c'est ton avantage concurrentiel. Ton audience vient pour TOI. Externalise les tâches qui ne sont pas de la création (montage, planning, distribution) pour libérer encore plus de temps pour créer."
+  },
+  {
+    min: 83, max: 100,
+    emoji: "🎨",
+    name: "Créateur pur",
+    desc: "Le contenu EST ton business. Tu ne peux pas faire autrement que d'y mettre ton âme. Tu as probablement essayé de faire comme les entrepreneurs — de batcher, d'automatiser, d'optimiser — et ça n'a jamais vraiment marché. Ce n'est pas un problème de discipline : c'est juste que tu joues un autre jeu.",
+    advice: "Ton prochain move : construis un business qui s'appuie sur ta singularité, pas qui lutte contre elle. Ta \"lenteur\" est une marque de fabrique. Trouve des moyens de monétiser directement ta création (formations, communauté, accompagnement) plutôt que de l'utiliser comme outil d'acquisition."
+  }
+];
+ 
+function buildQuestions() {
+  const container = document.getElementById('questions');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.style.animationDelay = `${i * 0.03}s`;
+    card.id = `card-${i}`;
+ 
+    let radios = '';
+    for (let v = 1; v <= 5; v++) {
+      radios += `
+        <label class="radio-option">
+          <input type="radio" name="q${i}" value="${v}" onchange="onAnswer(${i})">
+          <div class="radio-dot">${v}</div>
+        </label>`;
+    }
+ 
+    card.innerHTML = `
+      <div class="question-num">Question ${i + 1} / ${questions.length}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="slider-zone">
+        <div class="labels">
+          <div class="label-left" id="label-left-${i}">${q.left}</div>
+          <div class="label-right" id="label-right-${i}">${q.right}</div>
+        </div>
+        <div class="radio-row">${radios}</div>
+      </div>`;
+ 
+    container.appendChild(card);
+  });
+  updateProgress();
+}
+ 
+function onAnswer(qIndex) {
+  const card = document.getElementById(`card-${qIndex}`);
+  card.classList.add('answered');
+  updateProgress();
+}
+ 
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((_, i) => {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  const pct = Math.round(answered / questions.length * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} / ${questions.length}`;
+}
+ 
+function submitQuiz() {
+  const missing = [];
+  let total = 0;
+ 
+  questions.forEach((_, i) => {
+    const val = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!val) {
+      missing.push(i + 1);
+    } else {
+      total += parseInt(val.value);
+    }
+  });
+ 
+  if (missing.length > 0) {
+    const note = document.getElementById('missing-note');
+    note.textContent = `Il manque ${missing.length} réponse${missing.length > 1 ? 's' : ''} — question${missing.length > 1 ? 's' : ''} : ${missing.join(', ')}`;
+    // Scroll to first unanswered
+    const firstCard = document.getElementById(`card-${missing[0] - 1}`);
+    firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    firstCard.style.borderColor = '#e87070';
+    setTimeout(() => firstCard.style.borderColor = '', 2000);
+    return;
+  }
+ 
+  // Score 0-100
+  const score = Math.round((total - questions.length) / (questions.length * 4) * 100);
+  showResult(score);
+}
+ 
+function showResult(score) {
+  document.getElementById('quiz').style.display = 'none';
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+ 
+  document.getElementById('score-number').textContent = score;
+ 
+  // Animate gauge
+  setTimeout(() => {
+    document.getElementById('gauge-needle').style.left = score + '%';
+  }, 100);
+ 
+  // Find profile
+  const profile = profiles.find(p => score >= p.min && score <= p.max) || profiles[profiles.length - 1];
+ 
+  document.getElementById('profile-card').innerHTML = `
+    <div class="profile-emoji">${profile.emoji}</div>
+    <div class="profile-name">${profile.name}</div>
+    <div class="profile-desc">${profile.desc}</div>
+    <div class="profile-advice">
+      <strong>Ce que tu peux faire maintenant</strong>
+      ${profile.advice}
+    </div>`;
+ 
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+ 
+function resetQuiz() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('missing-note').textContent = '';
+  buildQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+ 
+buildQuestions();
+</script>
+</body>
+</html>
